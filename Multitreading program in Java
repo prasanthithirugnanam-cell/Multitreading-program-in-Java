@@ -1,0 +1,31 @@
+class DownloadTask extends Thread {
+
+    String fileName;
+
+    DownloadTask(String fileName) {
+        this.fileName = fileName;
+    }
+
+    public void run() {
+        System.out.println("Downloading: " + fileName);
+        try {
+            Thread.sleep(1000); // simulate download
+        } catch (InterruptedException e) {
+            System.out.println("Error in download");
+        }
+        System.out.println("Finished: " + fileName);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        DownloadTask t1 = new DownloadTask("File1");
+        DownloadTask t2 = new DownloadTask("File2");
+        DownloadTask t3 = new DownloadTask("File3");
+
+        t1.start();
+        t2.start();
+        t3.start();
+    }
+}
